@@ -587,6 +587,26 @@
   color: var(--text-2);
 }
 
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--lavender-ink);
+}
+
+.work-tags li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--rule);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
 .work-foot {
   display: flex;
   align-items: center;

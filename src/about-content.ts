@@ -47,7 +47,7 @@ export const about: Record<Lang, AboutContent> = {
       photoAlt: 'Portrait of Jess Hsu',
       body: [
         'Hi, I’m Jess,',
-        'a product designer with strong craft and a solid understanding of technology. I use structured analysis to find the real problem, then turn user needs into products that are easy to use and worth using. I care about what users need, and just as much about what engineering can build and how the product creates value for the business.',
+        'a senior product designer with 8 years of experience across enterprise AI security, security SaaS and crypto investment products. I take products with a lot of information and a lot of rules and organise them around each role’s tasks and permissions, into interfaces with clear priorities, so customers get up to speed faster and teams spend less time explaining. I understand the basics of code and how the business works, so before I start designing I align with PMs and engineers on requirements and technical constraints to cut down on late rework. I also use AI to speed up research and prototype validation, and can take work independently from market research through to launch.',
       ],
     },
     skills: {
@@ -102,8 +102,8 @@ export const about: Record<Lang, AboutContent> = {
     intro: {
       photoAlt: 'Jess Hsu 的照片',
       body: [
-        'Hi 我是 Jess，',
-        '一名具備扎實設計能力與技術理解力的產品設計師，擅長透過理性分析釐清問題，將使用者需求轉化為易用且有價值的產品體驗。我重視使用者的需求，也關心技術可行性以及產品如何為公司創造價值。',
+        'Hi，我是 Jess，',
+        '有 8 年經驗的資深產品設計師，做過企業級 AI 安全、資安 SaaS 和加密貨幣投資產品。我擅長把資訊量大、規則多的產品，依不同角色的任務與權限整理成重點清楚的介面，讓客戶更快上手、團隊少花時間解釋。我懂基礎程式與商業邏輯，所以會在動手前先和 PM、工程對齊需求與技術限制，減少後期重工；也用 AI 加速研究與原型驗證，能獨立從市場研究做到開發上線。',
       ],
     },
     skills: {

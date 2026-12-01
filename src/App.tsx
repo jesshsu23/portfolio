@@ -312,6 +312,11 @@ function App() {
                     )}
                   </h3>
                   <p>{w.summary}</p>
+                  <ul className="work-tags" lang="en">
+                    {w.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
                   <div className="work-foot">
                     {/* Decorative on a linked card (the stretched title link covers it);
                         without a link it shows the disabled state. */}
