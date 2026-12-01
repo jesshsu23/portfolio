@@ -1,7 +1,10 @@
-import { createContext, useContext, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { createContext, lazy, Suspense, useContext, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { AlertProto } from './AlertProto'
+import { ClickDemo } from './ClickDemo'
 import { Compare } from './Compare'
 import { LoopVideo } from './LoopVideo'
+import { ReportFlip } from './ReportFlip'
+import { Showcase } from './Showcase'
 import { StackPreview } from './StackPreview'
 import { SiteMarquee } from './SiteMarquee'
 import { UiKitMarquee } from './UiKitMarquee'
@@ -9,6 +12,10 @@ import type { Block, CaseData, Icon, Img, Section } from './cases/vulcan'
 import type { Lang } from './content'
 
 const base = import.meta.env.BASE_URL
+
+// The click-through carries its own screen map; load it only where it is used.
+const Prototype = lazy(() => import('./Prototype'))
+const PartnerDemo = lazy(() => import('./PartnerDemo'))
 
 // Interface labels the case data doesn't carry.
 const UI = {
@@ -144,9 +151,26 @@ function Shot({ img }: { img: Img }) {
   return (
     <figure
       className="cs-shot"
-      style={img.max ? { maxWidth: img.max, ...(img.alignEnd ? { justifySelf: 'end' } : img.alignStart ? { justifySelf: 'start' } : null) } : undefined}
+      style={img.max ? { maxWidth: img.max, ...(img.alignEnd ? { justifySelf: 'end' } : img.alignStart ? { justifySelf: 'start' } : img.alignCenter ? { justifySelf: 'center' } : null) } : undefined}
     >
-      {img.static ? (
+      {img.scroll ? (
+        // Long page shot in a short window; the rest scrolls inside it.
+        <div
+          className="cs-scroll"
+          style={{ aspectRatio: img.scroll }}
+          tabIndex={0}
+          role="group"
+          aria-label={img.alt}
+        >
+          <img src={base + img.src} alt="" loading="lazy" decoding="async" />
+        </div>
+      ) : img.still ? (
+        // Animated export; reduced-motion visitors get the still frame.
+        <picture className="cs-zoom is-static">
+          <source media="(prefers-reduced-motion: reduce)" srcSet={base + img.still} />
+          <img src={base + img.src} alt={img.alt} loading="lazy" decoding="async" />
+        </picture>
+      ) : img.static ? (
         <div className="cs-zoom is-static">
           <img src={base + img.src} alt={img.alt} loading="lazy" decoding="async" />
         </div>
@@ -162,8 +186,34 @@ function Shot({ img }: { img: Img }) {
 
 // Every image sits inside a padded dark card, as on the reference.
 function Frame({ imgs, arrow }: { imgs: Img[]; arrow?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const animated = imgs.length > 1 && imgs.every((i) => i.still)
+
+  // Animated exports each start when their own file arrives, so they drift apart.
+  // Once the row is on screen and every file has loaded, restart them together.
+  useEffect(() => {
+    const el = ref.current
+    if (!animated || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let done = false
+    const io = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting || done) return
+      done = true
+      io.disconnect()
+      const all = [...el.querySelectorAll('img')]
+      await Promise.all(all.map((i) => (i.complete && i.naturalWidth > 0 ? null : new Promise((r) => i.addEventListener('load', r, { once: true })))))
+      for (const i of all) {
+        const src = i.src
+        i.src = ''
+        i.src = src
+      }
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [animated])
+
   return (
     <div
+      ref={ref}
       className={`cs-frame cs-frame-${imgs.length}${arrow ? ' has-arrow' : ''}${imgs.every((i) => i.bare) ? ' is-bare' : ''}${imgs.every((i) => i.panel) ? ' is-panel' : ''}${imgs.every((i) => i.square) ? ' is-square' : ''}${imgs.every((i) => i.soft) ? ' is-soft' : ''}`}
     >
       {imgs.map((img) => (
@@ -177,7 +227,8 @@ function Paragraphs({ body }: { body: string[] }) {
   return (
     <>
       {body.map((p) => (
-        <p key={p}>{p}</p>
+        // `**…**` marks a phrase to set in bold.
+        <p key={p}>{p.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</p>
       ))}
     </>
   )
@@ -278,7 +329,7 @@ function BlockView({ b }: { b: Block }) {
   switch (b.kind) {
     case 'text':
       return (
-        <div className={`cs-text${b.full ? ' is-full' : ''}${b.center ? ' is-center' : ''}${b.rule ? ' has-rule' : ''}${b.spaced ? ' is-spaced' : ''}`}>
+        <div className={`cs-text${b.full ? ' is-full' : ''}${b.center ? ' is-center' : ''}${b.rule ? ' has-rule' : ''}${b.spaced ? ' is-spaced' : ''}${b.lead ? ' is-lead' : ''}${b.minor ? ' is-minor' : ''}`}>
           {b.heading && <h3>{b.heading}</h3>}
           <Paragraphs body={b.body} />
           {b.list && (
@@ -311,8 +362,67 @@ function BlockView({ b }: { b: Block }) {
             {b.heading && <h3>{b.heading}</h3>}
             <Paragraphs body={b.body} />
           </div>
-          <Frame imgs={[b.img]} />
+          {b.img.laptop ? <Laptop img={b.img} /> : <Frame imgs={[b.img]} />}
         </div>
+      )
+    case 'splitDemo':
+      return (
+        <div className="cs-split">
+          <div className="cs-text">
+            {b.heading && <h3>{b.heading}</h3>}
+            <Paragraphs body={b.body} />
+          </div>
+          {/* Same CSS laptop as the cross-product figure, with the walkthrough as its screen. */}
+          <div className="xp-mac is-demo">
+            <div className="xp-lid">
+              <div className="xp-screen">
+                <ClickDemo d={b.demo} />
+                <span className="xp-glare" aria-hidden="true" />
+              </div>
+              <span className="xp-notch" aria-hidden="true" />
+            </div>
+            <div className="xp-deck" aria-hidden="true">
+              <span className="xp-lip" />
+            </div>
+          </div>
+        </div>
+      )
+    case 'prototype':
+      return (
+        <Suspense fallback={<div className="cs-proto is-loading" />}>
+          <Prototype text={b.text} />
+        </Suspense>
+      )
+    case 'article': {
+      const card = (
+        <a className="cs-article" href={b.href} target="_blank" rel="noreferrer">
+          <img src={base + b.img.src} alt={b.img.alt} loading="lazy" decoding="async" />
+          <span className="cs-article-copy">
+            <small>{b.source}</small>
+            <strong>{b.title}</strong>
+            <span>{b.body}</span>
+            <em>
+              {b.cta} <i aria-hidden="true">↗</i>
+            </em>
+          </span>
+        </a>
+      )
+      if (!b.heading && !b.intro) return card
+      return (
+        <div className="cs-article-row">
+          <div className="cs-text is-full">
+            {b.heading && <h3>{b.heading}</h3>}
+            {b.intro && <Paragraphs body={b.intro} />}
+          </div>
+          {card}
+        </div>
+      )
+    }
+    case 'partnerDemo':
+      return (
+        <Suspense fallback={<div className="cs-proto is-loading" />}>
+          <PartnerDemo text={b.text} />
+        </Suspense>
       )
     case 'splitQuestions':
       return (
@@ -342,6 +452,8 @@ function BlockView({ b }: { b: Block }) {
       return <Compare before={b.before} after={b.after} ratio={b.ratio} />
     case 'pair':
       return <Frame imgs={b.imgs} arrow={b.arrow} />
+    case 'row':
+      return <Frame imgs={b.imgs} />
     case 'cards':
       if (b.stacked)
         return (
@@ -372,6 +484,32 @@ function BlockView({ b }: { b: Block }) {
           ))}
         </ul>
       )
+    case 'strip': {
+      // Same drifting strip as About's MentorShip photos: each half must out-span the
+      // viewport, so a short set repeats until a half holds at least six.
+      const half = Array.from({ length: Math.max(6, b.imgs.length) }, (_, i) => b.imgs[i % b.imgs.length])
+      return (
+        <div className="ab-strip cs-strip">
+          <div className="ab-strip-track">
+            {[0, 1].map((copy) =>
+              half.map((img, i) => (
+                <img
+                  key={`${copy}-${i}`}
+                  src={base + img.src}
+                  alt={copy || i >= b.imgs.length ? '' : img.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )),
+            )}
+          </div>
+        </div>
+      )
+    }
+    case 'showcase':
+      return <Showcase imgs={b.imgs} base={base} />
+    case 'report':
+      return <ReportFlip pages={b.pages} text={b.text} base={base} />
     case 'points':
       return (
         <ol className="cs-points">
@@ -524,7 +662,7 @@ function BlockView({ b }: { b: Block }) {
       )
     case 'annotated':
       return (
-        <div className={b.items.length > 2 ? 'cs-annotated is-long' : 'cs-annotated'}>
+        <div className={`cs-annotated${b.items.length > 2 ? ' is-long' : ''}${b.blue ? ' is-blue' : ''}${b.stacked ? ' is-stacked' : ''}`}>
           <ol className="cs-annotations">
             {b.items.map((it, i) => (
               <li key={it.title}>
@@ -538,7 +676,114 @@ function BlockView({ b }: { b: Block }) {
               </li>
             ))}
           </ol>
-          <Frame imgs={[b.img]} />
+          {b.marks ? (
+            // Numbered markers laid over the screenshot: `at` is the circle, `to` where its
+            // leader line ends, both in pixels of the source image. They may sit outside it.
+            <figure className="cs-marked">
+              <img src={base + b.img.src} alt={b.img.alt} loading="lazy" decoding="async" />
+              {b.marks.items.map((m, i) => {
+                const [w, h] = b.marks!.size
+                return (
+                  <span key={i} aria-hidden="true">
+                    <span
+                      className="cs-mark-line"
+                      style={{
+                        left: `${(Math.min(m.at[0], m.to[0]) / w) * 100}%`,
+                        top: `${(m.at[1] / h) * 100}%`,
+                        width: `${(Math.abs(m.at[0] - m.to[0]) / w) * 100}%`,
+                      }}
+                    />
+                    <span className={m.at[0] > w ? 'cs-mark is-outside' : 'cs-mark'} lang="en" style={{ left: `${(m.at[0] / w) * 100}%`, top: `${(m.at[1] / h) * 100}%` }}>
+                      {m.n}
+                    </span>
+                  </span>
+                )
+              })}
+            </figure>
+          ) : (
+            <Frame imgs={[b.img]} />
+          )}
+        </div>
+      )
+    case 'strategy':
+      return (
+        <div className="cs-strategy">
+          <div className="cs-strategy-scale" aria-hidden="true">
+            <span>{b.scale[0]}</span>
+            <span>{b.scale[1]}</span>
+          </div>
+          <ol>
+            {b.items.map((it) => (
+              <li key={it.title}>
+                <div className="cs-card cs-strategy-pain">
+                  <span className="cs-strategy-label">{b.labels[0]}</span>
+                  <h3>{it.pain}</h3>
+                  <p>{it.painBody}</p>
+                </div>
+                <svg className="icon cs-strategy-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 2v12M4 10l4 4 4-4" />
+                </svg>
+                <div className="cs-strategy-answer">
+                  <span className="cs-strategy-label">{b.labels[1]}</span>
+                  <h3>{it.title}</h3>
+                  <p>{it.body}</p>
+                  {it.note && <p className="cs-strategy-note">{it.note}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )
+    case 'gallery':
+      return (
+        <ul className="cs-gallery" style={{ '--cols': b.cols, ...(b.tracks ? { '--tracks': b.tracks } : null) } as CSSProperties}>
+          {b.imgs.map((img) => (
+            <li key={img.src} style={img.span ? ({ '--span': img.span } as CSSProperties) : undefined}>
+              <img src={base + img.src} alt={img.alt} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      )
+    case 'journey':
+      return (
+        <div className="cs-journey">
+          <ol className="cs-journey-stages">
+            {b.stages.map((st) => (
+              <li key={st.no}>
+                <header>
+                  <span className="cs-journey-no">
+                    {st.no} / {st.tag}
+                  </span>
+                  <h3>{st.title}</h3>
+                </header>
+                <dl>
+                  <div>
+                    <dt>{b.labels[0]}</dt>
+                    {st.roles.map((r) => (
+                      <dd key={r}>{r}</dd>
+                    ))}
+                  </div>
+                  <div>
+                    <dt>{b.labels[1]}</dt>
+                    {st.touch.map((t) => (
+                      <dd key={t}>{t}</dd>
+                    ))}
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+          <div className="cs-journey-aside">
+            <img src={base + b.aside.img.src} alt={b.aside.img.alt} loading="lazy" decoding="async" />
+            <dl>
+              {b.aside.items.map((it) => (
+                <div key={it.title}>
+                  <dt>{it.title}</dt>
+                  <dd>{it.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       )
     case 'flow':
@@ -628,13 +873,13 @@ function SectionView({ s, goals }: { s: Section; goals?: CaseData['goals'] }) {
   if (s.aside) {
     // The pinned heading stays beside the points only; whatever follows them
     // runs full width below, so the two columns never both carry text.
-    const pts = s.blocks.findIndex((b) => b.kind === 'points')
+    const pts = s.blocks.findIndex((b) => b.kind === 'points' || b.kind === 'report')
     const split = pts === -1 ? blocks.length : pts + 1
     return (
       <section className={[...cls, 'is-aside'].join(' ')} aria-labelledby={`cs-${s.id}`}>
         {/* Own container, so the sticky heading is released where the cards end. */}
         <div className="cs-aside-grid">
-          <div className="cs-aside-col">
+          <div className={s.blocks[pts]?.kind === 'report' ? 'cs-aside-col is-static' : 'cs-aside-col'}>
             <SectionHead s={s} />
           </div>
           <div className="cs-main-col">{blocks.slice(0, split)}</div>
@@ -715,7 +960,7 @@ export function CaseStudy({ c, lang, backLabel }: { c: CaseData; lang: Lang; bac
           <img src={base + c.coverStage.src} alt={c.coverStage.alt} />
         </div>
       ) : (
-        <div className="cs-cover">
+        <div className="cs-cover" style={c.coverRatio ? { height: 'auto', aspectRatio: c.coverRatio } : undefined}>
           <img src={base + c.cover} alt={c.coverAlt} />
         </div>
       )}
@@ -731,44 +976,48 @@ export function CaseStudy({ c, lang, backLabel }: { c: CaseData; lang: Lang; bac
 
       <section className="cs-section has-divider" aria-labelledby="cs-bg">
         {c.context ? (
-          <div className="cs-bg">
+          <div className={c.context.ratio ? 'cs-bg is-top' : 'cs-bg'}>
             <div className="cs-section-head">
               <h2 id="cs-bg">{ui.background}</h2>
+              {c.backgroundLead && <p className="cs-bg-lead">{c.backgroundLead}</p>}
               <Paragraphs body={c.background} />
             </div>
-            <figure className="cs-bg-shot">
+            <figure className="cs-bg-shot" style={c.context.ratio ? { aspectRatio: c.context.ratio } : undefined}>
               <img src={base + c.context.src} alt={c.context.alt} loading="lazy" decoding="async" />
             </figure>
           </div>
         ) : (
           <div className="cs-section-head is-full">
             <h2 id="cs-bg">{ui.background}</h2>
+            {c.backgroundLead && <p className="cs-bg-lead">{c.backgroundLead}</p>}
             <Paragraphs body={c.background} />
           </div>
         )}
 
         {c.proofHeading && <h3 className="cs-proof-heading">{c.proofHeading}</h3>}
 
-        <ul className="cs-proof">
-          {c.proof.map((p) => (
-            <li key={p.label} className="cs-card">
-              {p.icon && <Tile icon={p.icon} />}
-              {p.label && <span className="cs-proof-label">{p.label}</span>}
-              <span className="cs-proof-figure">
-                <strong lang={/^[ -~]+$/.test(p.figure) ? 'en' : undefined}>{p.figure}</strong>
-                {p.unit && <span>{p.unit}</span>}
-              </span>
-              {p.caption && (
-                <span
-                  className={p.nowrap ? 'cs-proof-caption is-nowrap' : 'cs-proof-caption'}
-                  lang={/^[ -~]+$/.test(p.caption) ? 'en' : undefined}
-                >
-                  {p.caption}
+        {c.proof.length > 0 && (
+          <ul className="cs-proof">
+            {c.proof.map((p) => (
+              <li key={p.label} className="cs-card">
+                {p.icon && <Tile icon={p.icon} />}
+                {p.label && <span className="cs-proof-label">{p.label}</span>}
+                <span className="cs-proof-figure">
+                  <strong lang={/^[ -~]+$/.test(p.figure) ? 'en' : undefined}>{p.figure}</strong>
+                  {p.unit && <span>{p.unit}</span>}
                 </span>
-              )}
-            </li>
-          ))}
-        </ul>
+                {p.caption && (
+                  <span
+                    className={p.nowrap ? 'cs-proof-caption is-nowrap' : 'cs-proof-caption'}
+                    lang={/^[ -~]+$/.test(p.caption) ? 'en' : undefined}
+                  >
+                    {p.caption}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {c.sections.map((s) => (

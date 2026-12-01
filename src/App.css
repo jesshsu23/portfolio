@@ -984,6 +984,297 @@
   transition: opacity 250ms ease;
 }
 
+.cs-article-row {
+  display: grid;
+  /* Same columns as .cs-aside-grid, so the card lines up with the report frame above. */
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+
+.cs-article {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--radius);
+  background: #1c1c1f;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.cs-article:hover {
+  border-color: rgb(255 255 255 / 0.32);
+  background: #222226;
+}
+
+.cs-article:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.cs-article img {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  object-fit: cover;
+}
+
+.cs-article-copy {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.cs-article-copy small {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+.cs-article-copy strong {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.cs-article-copy > span {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.cs-article-copy em {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  font-style: normal;
+  color: var(--text-2);
+}
+
+.cs-article-copy i {
+  display: inline-block;
+  font-style: normal;
+  transition: translate 200ms ease;
+}
+
+.cs-article:hover .cs-article-copy i {
+  translate: 2px -2px;
+}
+
+@media (max-width: 640px) {
+  .cs-article {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-article img {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
+/* Showcase: one large piece, the rest as dimmed thumbnails; five equal columns so the
+   large square is exactly two thumbnails and a gap tall. */
+.cs-showcase {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 22px);
+}
+
+.cs-showcase img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cs-showcase-main {
+  grid-area: 1 / 1 / 3 / 3;
+  animation: cs-showcase-in 320ms ease both;
+}
+
+@keyframes cs-showcase-in {
+  from {
+    opacity: 0;
+    scale: 0.985;
+  }
+}
+
+.cs-showcase-thumb {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+/* Dimmed so the thumbnails stay in the background until one is picked. */
+.cs-showcase-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.65);
+  transition: background-color 200ms ease;
+}
+
+.cs-showcase-thumb:hover::after,
+.cs-showcase-thumb:focus-visible::after {
+  background: rgb(0 0 0 / 0.15);
+}
+
+.cs-showcase-thumb:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .cs-showcase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cs-showcase-main {
+    grid-area: 1 / 1 / 2 / 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-showcase-main {
+    animation: none;
+  }
+}
+
+/* Report you leaf through: the page on top, the note for that page under it. */
+.cs-report {
+  display: grid;
+  gap: 18px;
+  padding: 24px clamp(24px, 2.6vw, 32px) clamp(24px, 2.6vw, 32px);
+}
+
+.cs-report-stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+  aspect-ratio: 1228 / 1738;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cs-report-stage:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.cs-report-stage img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  visibility: hidden;
+}
+
+.cs-report-stage .is-on {
+  visibility: visible;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+}
+
+/* Shadow the turning leaf throws on the page beneath; painted per frame by ReportFlip. */
+.cs-report-cast {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* The turning leaf, painted per frame by ReportFlip; taller than the page so its near edge has room. */
+.cs-report-leaf {
+  position: absolute;
+  width: 100%;
+  height: 128%;
+  pointer-events: none;
+}
+
+.cs-report-notes {
+  display: grid;
+}
+
+.cs-report-notes > div {
+  grid-area: 1 / 1;
+  display: grid;
+  /* Shorter notes sit against the report rather than leaving a gap above it. */
+  align-content: end;
+  gap: 8px;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.cs-report-notes > .is-on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.cs-report-notes h3 {
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.45;
+}
+
+.cs-report-notes p {
+  line-height: 1.8;
+  color: var(--text-2);
+}
+
+.cs-report-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+.cs-report-nav button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.cs-report-nav button:hover {
+  border-color: rgb(255 255 255 / 0.4);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.cs-report-nav button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.cs-report-nav span {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+  .cs-article-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .cs-back:hover {
   opacity: 0.6;
 }
@@ -1120,6 +1411,18 @@
   object-position: 55% center;
 }
 
+/* Uncropped context image: its top edge meets the first line of copy
+   (heading 30px + 14px gap + 4px margin, plus the line's own leading). */
+.cs-bg.is-top {
+  align-items: start;
+}
+
+@media (min-width: 761px) {
+  .cs-bg.is-top .cs-bg-shot {
+    margin-top: 54px;
+  }
+}
+
 /* Long, multi-part sections get more air between their blocks. */
 .cs-section.is-roomy {
   gap: clamp(64px, 8vw, 112px);
@@ -1128,6 +1431,11 @@
 /* Consecutive image frames read as one gallery, so keep them close. */
 .cs-section.is-roomy > .cs-frame + .cs-frame {
   margin-top: calc(24px - clamp(64px, 8vw, 112px));
+}
+
+/* A heading that only introduces the next block sits close to it. */
+.cs-section.is-roomy > .cs-text.is-lead + * {
+  margin-top: calc(28px - clamp(64px, 8vw, 112px));
 }
 
 .cs-section.is-roomy > .cs-section-head {
@@ -1275,6 +1583,11 @@
   top: 112px;
 }
 
+/* Beside a single block there is nothing to scroll past, so the heading stays put. */
+.cs-aside-col.is-static {
+  position: static;
+}
+
 .cs-main-col {
   display: grid;
   gap: 24px;
@@ -1296,6 +1609,12 @@
   font-size: 20px;
   font-weight: 700;
   line-height: 1.5;
+}
+
+/* Sub-heading set at body size: bold alone marks it. */
+.cs-text.is-minor h3 {
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .cs-text p,
@@ -1372,6 +1691,12 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: start;
   gap: clamp(32px, 5vw, 72px);
+}
+
+.cs-section-head p strong,
+.cs-text p strong {
+  font-weight: 700;
+  color: var(--text);
 }
 
 /* Image frame: padded dark card; Before/After share one frame. */
@@ -1468,6 +1793,18 @@
   align-items: start;
 }
 
+/* Four in a row, centred on each other; two per row on narrow screens. */
+.cs-frame-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .cs-frame-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .cs-shot {
   width: 100%;
   min-width: 0;
@@ -1493,6 +1830,45 @@
 
 .cs-zoom.is-static {
   cursor: default;
+}
+
+/* Long page shot in a short window: the rest scrolls inside, scrollbar always shown. */
+.cs-scroll {
+  overflow-y: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cs-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs-scroll:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+.cs-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.cs-scroll::-webkit-scrollbar-track {
+  background: #e6e6ea;
+}
+
+.cs-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid #e6e6ea;
+  border-radius: 999px;
+  background: #8c8c96;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .cs-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #8c8c96 #e6e6ea;
+  }
 }
 
 .cs-shot figcaption {
@@ -2175,6 +2551,7 @@
   .cs-bg,
   .cs-split,
   .cs-split.is-wide-img,
+  .cs-split.is-wide-text,
   .cs-goal,
   .cs-cards,
   .cs-frame-2 {
@@ -4166,6 +4543,18 @@
   border-radius: 16px;
 }
 
+/* The same strip in a case study: pieces keep their own proportions at one height. */
+.cs-strip {
+  margin-top: 0;
+}
+
+.cs-strip img {
+  flex: none;
+  width: auto;
+  height: clamp(200px, 22vw, 300px);
+  border-radius: 12px;
+}
+
 @keyframes ab-drift {
   to {
     transform: translateX(calc(-50% - 10px));
@@ -4262,4 +4651,780 @@
   background: rgb(0 0 0 / 0.2);
   -webkit-backdrop-filter: blur(5px) saturate(150%);
   backdrop-filter: blur(5px) saturate(150%);
+}
+
+/* ---------- Cymetrics blocks ---------- */
+
+/* One bold line above the background copy. */
+.cs-section-head .cs-bg-lead {
+  font-weight: 700;
+  color: var(--lavender);
+}
+
+/* Pain point to strategy, ordered from must-have to nice-to-have. */
+/* Blue taken from the designer's draft (#5b87c4); a lighter tint carries text on the dark ground. */
+.cs-strategy {
+  --st-blue: #5b87c4;
+  --st-blue-text: #9dbbe8;
+  display: grid;
+  gap: 20px;
+}
+
+.cs-strategy-scale {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, var(--st-blue), rgb(91 135 196 / 0.18));
+}
+
+.cs-strategy-scale span:last-child {
+  color: var(--st-blue-text);
+}
+
+.cs-strategy ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cs-strategy li {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  gap: 14px;
+}
+
+.cs-strategy-pain,
+.cs-strategy-answer {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 24px;
+}
+
+.cs-strategy-answer {
+  border: 1px solid rgb(91 135 196 / 0.5);
+  border-radius: var(--radius);
+  background: rgb(91 135 196 / 0.1);
+}
+
+.cs-strategy-label {
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+.cs-strategy h3 {
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.cs-strategy-answer h3 {
+  color: var(--st-blue-text);
+}
+
+.cs-strategy p {
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+.cs-strategy p.cs-strategy-note {
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+.cs-strategy-arrow {
+  justify-self: center;
+  width: 20px;
+  height: 20px;
+  color: var(--st-blue);
+}
+
+/* Square marketing pieces in an even grid. */
+.cs-gallery {
+  display: grid;
+  grid-template-columns: var(--tracks, repeat(var(--cols), minmax(0, 1fr)));
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.cs-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+@media (max-width: 860px) {
+  .cs-strategy ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-strategy li {
+    grid-template-rows: none;
+    grid-row: auto;
+  }
+
+  .cs-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Wide pieces take a full row. */
+  .cs-gallery li {
+    grid-column: span var(--span, 1);
+  }
+}
+
+/* Click walkthrough: pointer travels to a button, clicks, the dialog opens. */
+.cs-demo {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e7f0f9;
+}
+
+.cs-demo-page {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.cs-demo-dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.5);
+  animation: cs-demo-dim 7s linear infinite;
+}
+
+.cs-demo-popup {
+  position: absolute;
+  height: auto;
+  border-radius: 1.2% / 0.9%;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+  transform-origin: 50% 40%;
+  animation: cs-demo-popup 7s var(--ease-out) infinite;
+}
+
+.cs-demo-cursor {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  width: clamp(16px, 4%, 26px);
+  margin: -2px 0 0 -3px;
+  fill: #111;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+  animation: cs-demo-cursor 7s ease-in-out infinite;
+}
+
+.cs-demo-ring {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  width: 7%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgb(0 30 130 / 0.35);
+  opacity: 0;
+  animation: cs-demo-ring 7s ease-out infinite;
+}
+
+/* 0–10% rest · 10–32% travel · 32–38% click · 38–46% dialog opens · hold · 88–96% close */
+@keyframes cs-demo-cursor {
+  0%, 10% { translate: -620% 900%; scale: 1; }
+  32% { translate: 0 0; scale: 1; }
+  35% { translate: 0 0; scale: 0.85; }
+  38%, 86% { translate: 0 0; scale: 1; }
+  100% { translate: -620% 900%; scale: 1; }
+}
+
+@keyframes cs-demo-ring {
+  0%, 33% { opacity: 0; scale: 0.3; }
+  35% { opacity: 1; scale: 0.5; }
+  44%, 100% { opacity: 0; scale: 1.3; }
+}
+
+@keyframes cs-demo-dim {
+  0%, 38% { opacity: 0; }
+  45%, 88% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+
+@keyframes cs-demo-popup {
+  0%, 38% { opacity: 0; scale: 0.94; }
+  46%, 88% { opacity: 1; scale: 1; }
+  95%, 100% { opacity: 0; scale: 0.97; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-demo-dim,
+  .cs-demo-popup,
+  .cs-demo-cursor,
+  .cs-demo-ring {
+    animation: none;
+  }
+
+  .cs-demo-cursor,
+  .cs-demo-ring {
+    display: none;
+  }
+}
+
+/* Walkthrough shown as a laptop screen: the lid supplies the corners. */
+.xp-mac.is-demo .cs-demo {
+  border-radius: 0;
+}
+
+/* The screen's own image rule (fixed ratio, cover) must not reshape the walkthrough's layers. */
+.xp-mac.is-demo .xp-screen .cs-demo-page {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.xp-mac.is-demo .xp-screen .cs-demo-popup {
+  aspect-ratio: auto;
+  object-fit: fill;
+}
+
+/* Service journey as in the draft: three stage cards in a row, with the roles
+   diagram and its portals beside them. */
+.cs-journey {
+  --jr-blue: #5b87c4;
+  --jr-blue-text: #9dbbe8;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: clamp(28px, 3.4vw, 48px);
+}
+
+.cs-journey-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.cs-journey-stages > li {
+  position: relative;
+  /* Header and body share rows across cards, so headers stay the same height. */
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  gap: 0;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: var(--radius);
+  background: #161618;
+}
+
+.cs-journey-stages header {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px 16px;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: rgb(91 135 196 / 0.18);
+}
+
+.cs-journey-no {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--jr-blue-text);
+}
+
+.cs-journey-stages h3 {
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.cs-journey-stages dl {
+  display: grid;
+  align-content: start;
+  padding: 4px 18px 18px;
+}
+
+.cs-journey-stages dl > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+}
+
+.cs-journey-stages dl > div + div {
+  padding-bottom: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.cs-journey dt {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.cs-journey dd {
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* Narrow cards: break at punctuation and spaces, not in the middle of a term. */
+.cs-journey-stages dd {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Arrow to the next stage, level with the card header. */
+.cs-journey-stages > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 36px;
+  right: -28px;
+  width: 20px;
+  height: 20px;
+  translate: 0 -50%;
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235b87c4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h14M12 5l5 5-5 5'/%3E%3C/svg%3E");
+}
+
+/* The aside never grows past the cards: it takes the row height they set
+   (height 0 + min-height 100%), the copy keeps its size and the diagram
+   shrinks into whatever is left above it. */
+.cs-journey-aside {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: start;
+  gap: 16px;
+  height: 0;
+  min-height: 100%;
+}
+
+.cs-journey-aside img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.cs-journey-aside dl {
+  display: grid;
+  gap: 10px;
+  justify-self: stretch;
+}
+
+.cs-journey-aside dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cs-journey-aside dd {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 1000px) {
+  .cs-journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-journey-aside {
+    grid-template-rows: none;
+    height: auto;
+    min-height: 0;
+  }
+
+  .cs-journey-aside img {
+    width: min(100%, 260px);
+    height: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .cs-journey-stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .cs-journey-stages > li {
+    grid-template-rows: none;
+    grid-row: auto;
+  }
+
+  .cs-journey-stages > li::after {
+    display: none;
+  }
+}
+
+/* Blue markers sit on the screenshot; the list numbers stay a quiet grey. */
+.cs-annotated.is-blue .cs-step-no {
+  background: #4a4b53;
+  color: #fff;
+}
+
+/* Screenshot on top at full width, its notes in columns underneath. */
+.cs-annotated.is-stacked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 48px);
+}
+
+.cs-annotated.is-stacked > .cs-frame,
+.cs-annotated.is-stacked > .cs-marked {
+  order: -1;
+}
+
+.cs-annotated.is-stacked .cs-zoom {
+  border-radius: 10px;
+}
+
+/* Screenshot with numbered markers over it, placed as in the draft. */
+.cs-marked {
+  --mark: #0b6fb8;
+  position: relative;
+  container-type: inline-size;
+}
+
+.cs-marked img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.cs-mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: max(3.1cqw, 16px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 max(0.2cqw, 1px) #fff;
+  font-family: var(--display);
+  font-size: max(1.55cqw, 9px);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+/* Off the screenshot, on the dark page: no white ring needed. */
+.cs-mark.is-outside {
+  box-shadow: none;
+}
+
+.cs-mark-line {
+  position: absolute;
+  height: max(0.16cqw, 1px);
+  translate: 0 -50%;
+  background: var(--mark);
+}
+
+/* One marker sits just outside the right edge: leave it room once the page margins get small. */
+@media (max-width: 1180px) {
+  .cs-marked {
+    margin-right: 7%;
+  }
+}
+
+.cs-annotated.is-stacked .cs-annotations {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(24px, 3vw, 40px);
+}
+
+@media (max-width: 860px) {
+  .cs-annotated.is-stacked .cs-annotations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
+/* Click-through prototype on the laptop: frames with invisible hotspots, no hints. */
+/* Full-width dark panel, like the image frames, with the window centred on it. */
+.cs-proto {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: clamp(16px, 3vw, 40px);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: var(--radius);
+  background: #161618;
+}
+
+.cs-proto.is-loading {
+  aspect-ratio: 1440 / 1049;
+}
+
+.cs-proto-win {
+  position: relative;
+  width: 100%;
+  max-width: 840px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  background: #1f2024;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+
+.cs-proto-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #2c2d32, #232428);
+}
+
+.cs-proto-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.cs-proto-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4a4b53;
+}
+
+.cs-proto-title {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* Tall enough for the whole dashboard frame, so the first screen needs no scrolling. */
+.cs-proto-scroll {
+  aspect-ratio: 1440 / 1049;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  scrollbar-width: thin;
+}
+
+.cs-proto-scroll:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: -2px;
+}
+
+.cs-proto-page {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.cs-proto-page img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cs-proto-hover {
+  pointer-events: none;
+}
+
+.cs-proto-spot,
+.cs-proto-block {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.cs-proto-spot {
+  cursor: pointer;
+}
+
+/* Motion and hover. The frames are flat images, so feedback is drawn over them:
+   a quick cross-fade between frames, and a tint, lift or ring on whatever is clickable. */
+.cs-proto-in {
+  animation: cs-proto-in 220ms var(--ease-out);
+}
+
+.cs-proto-hover {
+  animation: cs-proto-in 140ms ease-out;
+}
+
+@keyframes cs-proto-in {
+  from { opacity: 0; }
+}
+
+.cs-proto-spot {
+  --tint: 11 55 140;
+  border-radius: 6px;
+  transition: background-color 140ms ease-out, box-shadow 180ms ease-out, scale 120ms ease-out;
+}
+
+.cs-proto-spot.is-nav,
+.cs-proto-spot.is-r {
+  border-radius: 0;
+}
+
+.cs-proto-spot.is-nav:hover {
+  background: rgb(var(--tint) / 0.08);
+  box-shadow: inset 3px 0 0 rgb(var(--tint) / 0.55);
+}
+
+.cs-proto-spot.is-r:hover {
+  background: rgb(var(--tint) / 0.05);
+}
+
+.cs-proto-spot.is-b:hover {
+  background: rgb(var(--tint) / 0.12);
+}
+
+.cs-proto-spot.is-b:active {
+  background: rgb(var(--tint) / 0.2);
+  scale: 0.96;
+}
+
+.cs-proto-spot.is-o {
+  border-radius: 50%;
+}
+
+.cs-proto-spot.is-o:hover {
+  background: rgb(255 255 255 / 0.18);
+  box-shadow: 0 0 0 4px rgb(var(--tint) / 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-proto-in,
+  .cs-proto-hover {
+    animation: none;
+  }
+
+  .cs-proto-spot {
+    transition: none;
+  }
+}
+
+.cs-proto-spot:focus-visible {
+  outline: 2px solid #0b6fb8;
+  outline-offset: -2px;
+}
+
+/* Locked screens: the frame is blurred and a password form sits over it. */
+.cs-proto-scroll.is-locked {
+  overflow: hidden;
+}
+
+.cs-proto-scroll.is-locked .cs-proto-page img {
+  filter: blur(14px);
+  scale: 1.04;
+}
+
+.cs-proto-lock {
+  position: absolute;
+  inset: 36px 0 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  background: rgb(12 14 24 / 0.55);
+  text-align: center;
+  color: #fff;
+  animation: cs-proto-in 220ms var(--ease-out);
+}
+
+.cs-proto-lock-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.cs-proto-lock-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs-proto-lock-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cs-proto-lock input {
+  width: 180px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.95);
+  font: inherit;
+  font-size: 0.9rem;
+  color: #14161c;
+}
+
+.cs-proto-lock input[aria-invalid='true'] {
+  border-color: #ff6b5e;
+  box-shadow: 0 0 0 3px rgb(255 107 94 / 0.3);
+}
+
+.cs-proto-lock input:focus-visible,
+.cs-proto-lock button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.cs-proto-lock-row button {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+  line-height: 1;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cs-proto-lock-row button:hover {
+  background: #2a2a2a;
+}
+
+.cs-proto-lock-wrong {
+  min-height: 1.4em;
+  font-size: 0.85rem;
+  color: #ffb0a8;
+}
+
+.cs-proto-lock-back {
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: rgb(255 255 255 / 0.78);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.cs-proto-lock-back:hover {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-proto-lock {
+    animation: none;
+  }
 }

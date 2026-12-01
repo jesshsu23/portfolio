@@ -88,7 +88,7 @@ export const content: Record<Lang, Content> = {
       items: [
         { id: 'vulcan', href: '#/work/vulcan', name: 'Vulcan', period: '2025-Present', summary: 'An enterprise GenAI security platform that detects vulnerabilities in companies’ AI applications.' },
         { id: 'lazyotter', href: '#/work/lazyotter', name: 'LazyOtter', period: '2022-2024', summary: 'A DeFi yield aggregator that lowers the barrier to DeFi with risk tiers and clear information.' },
-        { id: 'cymetrics', name: 'Cymetrics', period: '2021-2022', summary: 'A SaaS security testing platform that helps companies find and fix vulnerabilities.' },
+        { id: 'cymetrics', href: '#/work/cymetrics', name: 'Cymetrics', period: '2021-2022', summary: 'A SaaS security testing platform that helps companies find and fix vulnerabilities.' },
       ],
     },
     different: {
@@ -143,7 +143,7 @@ export const content: Record<Lang, Content> = {
       items: [
         { id: 'vulcan', href: '#/work/vulcan', name: 'Vulcan', period: '2025-Present', summary: '企業級 GenAI 安全平台，協助企業檢測 AI 應用的漏洞與潛在風險。' },
         { id: 'lazyotter', href: '#/work/lazyotter', name: 'LazyOtter', period: '2022-2024', summary: 'DeFi 收益聚合器，以風險分級與透明資訊，降低一般使用者參與 DeFi 的操作門檻。' },
-        { id: 'cymetrics', name: 'Cymetrics', period: '2021-2022', summary: '為企業提供資訊安全檢測的 SaaS 平台，協助團隊找出弱點並追蹤修復進度。' },
+        { id: 'cymetrics', href: '#/work/cymetrics', name: 'Cymetrics', period: '2021-2022', summary: '為企業提供資訊安全檢測的 SaaS 平台，協助團隊找出弱點並追蹤修復進度。' },
       ],
     },
     different: {

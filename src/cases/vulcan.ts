@@ -1,15 +1,26 @@
 // Vulcan case study, transcribed from the designer's draft (2026-10-04).
 // Copy is the designer's own; English lives in vulcan.en.ts.
 
-export type Img = { src: string; alt: string; caption?: string; light?: boolean; max?: number; static?: boolean; bare?: boolean; square?: boolean; soft?: boolean; alignEnd?: boolean; alignStart?: boolean; panel?: boolean }
+// `laptop`: in a split, show the screenshot on the CSS laptop instead of in a framed card.
+// `scroll`: show the image in a window of this aspect ratio and let the rest scroll inside it.
+export type Img = { src: string; alt: string; caption?: string; light?: boolean; max?: number; static?: boolean; bare?: boolean; square?: boolean; soft?: boolean; alignEnd?: boolean; alignStart?: boolean; alignCenter?: boolean; panel?: boolean; still?: string; span?: number; scroll?: string; laptop?: boolean }
+
+import type { ClickDemoData } from '../ClickDemo'
+import type { ProtoText } from '../Prototype'
+import type { PartnerDemoText } from '../PartnerDemo'
+import type { ReportPage, ReportText } from '../ReportFlip'
 
 export type Icon =
   | 'shield' | 'check' | 'award' | 'globe' | 'eye' | 'language' | 'scale'
   | 'layers' | 'route' | 'users' | 'grid' | 'code' | 'briefcase' | 'search'
 
 export type Block =
-  | { kind: 'text'; heading?: string; body: string[]; list?: string[]; full?: boolean; center?: boolean; accentList?: boolean; rule?: boolean; spaced?: boolean }
+  | { kind: 'text'; heading?: string; body: string[]; list?: string[]; full?: boolean; center?: boolean; accentList?: boolean; rule?: boolean; spaced?: boolean; lead?: boolean; minor?: boolean }
   | { kind: 'split'; heading?: string; body: string[]; list?: string[]; img: Img; wideText?: boolean; wideImg?: boolean; rule?: boolean; bodyAlign?: boolean; spaced?: boolean }
+  | { kind: 'splitDemo'; heading?: string; body: string[]; demo: ClickDemoData }
+  | { kind: 'prototype'; text: ProtoText }
+  | { kind: 'article'; heading?: string; intro?: string[]; href: string; source: string; title: string; body: string; cta: string; img: Img }
+  | { kind: 'partnerDemo'; text: PartnerDemoText }
   | { kind: 'splitQuestions'; heading?: string; body: string[]; groups: { title: string; items: string[] }[] }
   | { kind: 'image'; img: Img }
   | { kind: 'uikit'; label: string }
@@ -18,7 +29,11 @@ export type Block =
   | { kind: 'video'; src: string; poster: string; label: string; ratio: string }
   | { kind: 'compare'; before: Img; after: Img; ratio: string }
   | { kind: 'pair'; imgs: [Img, Img]; arrow?: boolean }
+  | { kind: 'row'; imgs: Img[] }
   | { kind: 'cards'; items: { title: string; body: string; icon?: Icon }[]; cols?: 2 | 3 | 4; note?: boolean; stacked?: boolean }
+  | { kind: 'showcase'; imgs: Img[] }
+  | { kind: 'strip'; imgs: Img[] }
+  | { kind: 'report'; pages: ReportPage[]; text: ReportText }
   | { kind: 'points'; items: { label: string; title: string; body: string[]; img: Img }[] }
   | { kind: 'steps'; title?: string; items: string[] }
   | { kind: 'stack'; items: { title: string; list: string[] }[] }
@@ -28,7 +43,10 @@ export type Block =
   | { kind: 'insight'; eyebrow: string; title: string; points: string[]; quote: string }
   | { kind: 'lists'; cols: { title: string; tone: 'yes' | 'later'; items: string[] }[] }
   | { kind: 'palette'; heading?: string; body?: string[]; items: { hex: string; name: string; role: string }[] }
-  | { kind: 'annotated'; items: { title: string; body: string }[]; img: Img; start?: number }
+  | { kind: 'annotated'; items: { title: string; body: string }[]; img: Img; start?: number; blue?: boolean; stacked?: boolean; marks?: { size: [number, number]; items: { n: number; at: [number, number]; to: [number, number] }[] } }
+  | { kind: 'strategy'; scale: [string, string]; labels: [string, string]; items: { pain: string; painBody: string; title: string; body: string; note?: string }[] }
+  | { kind: 'gallery'; imgs: Img[]; cols: number; tracks?: string }
+  | { kind: 'journey'; labels: [string, string]; stages: { no: string; tag: string; title: string; roles: string[]; touch: string[] }[]; aside: { img: Img; items: { title: string; body: string }[] } }
   | { kind: 'flow'; items: { title: string; body?: string; list?: string[]; icon?: Icon }[] }
 
 export type Section = {
@@ -78,11 +96,15 @@ export type CaseData = {
   tags: string[]
   cover: string
   coverAlt: string
+  // Show the whole cover at this aspect ratio instead of cropping it to the band.
+  coverRatio?: string
   // Device mockup floated over a glowing stage instead of a photo cover.
   coverStage?: { src: string; alt: string }
   meta: { label: string; value: string }[]
+  backgroundLead?: string
   background: string[]
-  context?: { src: string; alt: string }
+  // `ratio` shows the whole image at its own aspect ratio instead of the 4:3 crop.
+  context?: { src: string; alt: string; ratio?: string }
   proofHeading?: string
   proof: Proof[]
   goals?: { label: string; from: string; to: string }[]
