@@ -650,7 +650,51 @@
   color: var(--text-2);
 }
 
-/* ---------- kind words (pending) ---------- */
+/* Step icons: small 3D objects in the hero blob's palette and grain. */
+.ai-icon {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin: 0 0 16px -6px;
+}
+
+.ai-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Designing with AI: heading outside, the three steps in one card. */
+.ai {
+  padding-top: clamp(96px, 11vw, 144px);
+}
+
+.ai-steps {
+  margin-top: clamp(28px, 3.4vw, 44px);
+  padding: clamp(28px, 4.4vw, 56px);
+  list-style: none;
+}
+
+/* AI steps: the rule sits between the title and its description. */
+/* Icon, title and description share row tracks across the three steps, so
+   the rules line up even when one title wraps. */
+.ai-steps li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ai-steps p {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+/* ---------- working with me ---------- */
 
 .record {
   padding-top: clamp(96px, 11vw, 144px);
@@ -658,45 +702,35 @@
 
 .quotes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: clamp(28px, 3.4vw, 44px);
 }
 
 .quote {
+  padding: clamp(24px, 2.6vw, 32px);
+}
+
+.quote figure {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  min-height: 300px;
-  padding: 32px;
+  gap: 20px;
+  height: 100%;
+  margin: 0;
 }
 
 .quote-mark {
-  width: 46px;
+  width: 32px;
+  flex: none;
   fill: var(--rule-strong);
 }
 
-.lines {
-  display: grid;
-  gap: 12px;
-}
-
-.lines span {
-  height: 0.75em;
-  border-radius: 4px;
-  background: var(--rule);
-}
-
-.lines span:nth-child(2) {
-  width: 92%;
-}
-
-.lines span:nth-child(3) {
-  width: 97%;
-}
-
-.lines span:nth-child(4) {
-  width: 58%;
+.quote blockquote {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text);
+  text-wrap: pretty;
 }
 
 .byline {
@@ -704,26 +738,41 @@
   align-items: center;
   gap: 14px;
   margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
 }
 
 .avatar {
-  width: 48px;
-  height: 48px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   flex: none;
   border-radius: 50%;
-  background: var(--rule);
+  background: rgb(var(--glow) / 0.14);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lavender-ink);
+  object-fit: cover;
 }
 
-.lines-short {
-  gap: 9px;
+.byline-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.lines-short span:nth-child(1) {
-  width: 96px;
+.byline-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
-.lines-short span:nth-child(2) {
-  width: 150px;
+.byline-title {
+  font-size: 0.85rem;
+  color: var(--text-2);
 }
 
 /* ---------- close ---------- */
@@ -776,6 +825,37 @@
   padding: 28px var(--gutter) 40px;
   font-size: 0.88rem;
   color: var(--text-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* 44px tall tap target without changing the footer's visual rhythm */
+  padding: 12px 0;
+  margin: -12px 0;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.foot-link:hover,
+.foot-link:focus-visible {
+  color: var(--lavender-ink);
+  text-decoration-color: currentColor;
 }
 
 /* ---------- responsive ---------- */
@@ -800,9 +880,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .quote {
-    min-height: 0;
-  }
 }
 
 @media (max-width: 560px) {

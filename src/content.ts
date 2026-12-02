@@ -26,7 +26,7 @@ const workTags = {
   cymetrics: ['Customer Interviews', 'Dashboard Design', 'Usability Testing'],
 }
 
-type Pending = { label: string }
+type Quote = { quote: string; name: string; title: string; photo?: string }
 
 type Content = {
   nav: { work: string; about: string; resume: string }
@@ -50,15 +50,17 @@ type Content = {
     status: string
     items: Work[]
   }
+  ai: {
+    heading: Heading
+    items: Strength[]
+  }
   different: {
     heading: Heading
     items: Strength[]
   }
   record: {
     heading: Heading
-    note: string
-    withheld: string
-    items: Pending[]
+    items: Quote[]
   }
   close: {
     heading: Heading
@@ -99,6 +101,23 @@ export const content: Record<Lang, Content> = {
         { id: 'cymetrics', href: '#/work/cymetrics', name: 'Cymetrics', period: '2021-2022', summary: 'Restructured a security testing SaaS dashboard after on-site customer interviews, and improved its workflows through testing.', tags: workTags.cymetrics },
       ],
     },
+    ai: {
+      heading: ['Designing ', 'with AI'],
+      items: [
+        {
+          title: 'AI Research',
+          body: 'I use Gemini and GPT to find and pull together market and competitor material, then Claude to organise interviews and long documents, so I get from raw material to insight sooner.',
+        },
+        {
+          title: 'AI Prototyping',
+          body: 'I use Claude Code to turn designs into high-fidelity interactive prototypes, with skills such as Impeccable and Anatomy to check interface quality and draw isometric figures, so usability tests get more realistic feedback.',
+        },
+        {
+          title: 'AI Ideation',
+          body: 'I put the same problem to GPT, Claude and Gemini along with the business goal and project context, have them weigh up the options, and use the answers to find what I missed.',
+        },
+      ],
+    },
     different: {
       heading: ['What makes me ', 'different'],
       items: [
@@ -117,10 +136,12 @@ export const content: Record<Lang, Content> = {
       ],
     },
     record: {
-      heading: ['Kind ', 'words'],
-      note: 'Testimonials, talks, and writing are on their way.',
-      withheld: 'Content coming soon',
-      items: [{ label: 'Testimonial' }, { label: 'Testimonial' }],
+      heading: ['Working ', 'With Me'],
+      items: [
+        { name: 'Eric Fang', title: 'General Manager @ Cymetrics', photo: 'people/eric.jpg', quote: 'Thank you, Jess, for helping us deliver a product that both our customers and our team find good-looking and easy to use.' },
+        { name: 'Rex Zhang', title: 'Product Owner @ OneSavie', photo: 'people/rex.jpg', quote: 'Jess is an incredible product designer with great growth potential into taking up a bigger role. She is swift in execution and demonstrates critical thinking in exchanging thoughts with teammates.' },
+        { name: 'Steve Chou', title: 'Designer @ Vulcan', photo: 'people/steve.jpg', quote: 'Jess has a consistent eye for design, and she readily steps in and takes on extra responsibility when the team needs it.' },
+      ],
     },
     close: {
       heading: ['Let’s ', 'talk.'],
@@ -154,6 +175,23 @@ export const content: Record<Lang, Content> = {
         { id: 'cymetrics', href: '#/work/cymetrics', name: 'Cymetrics', period: '2021-2022', summary: '實地訪談企業客戶後，重整資安檢測 SaaS 的 Dashboard 資訊層級，並透過測試改善操作流程。', tags: workTags.cymetrics },
       ],
     },
+    ai: {
+      heading: ['Designing ', 'with AI'],
+      items: [
+        {
+          title: 'AI Research',
+          body: '用 Gemini 和 GPT 搜尋並彙整市場與競品資料，再用 Claude 整理訪談與長文件，縮短從資料到洞察的時間。',
+        },
+        {
+          title: 'AI Prototyping',
+          body: '用 Claude Code 把設計做成可互動的高擬真原型，搭配 Impeccable、Anatomy 等 skill 檢查介面品質、繪製等角插圖，讓易用性測試拿到更真實的回饋。',
+        },
+        {
+          title: 'AI Ideation',
+          body: '把同一個問題連同商業目標與專案情境交給 GPT、Claude、Gemini，請它們評估不同方案的優缺點，找出我沒想到的盲點。',
+        },
+      ],
+    },
     different: {
       heading: ['我的', '不同之處'],
       items: [
@@ -172,10 +210,12 @@ export const content: Record<Lang, Content> = {
       ],
     },
     record: {
-      heading: ['夥伴', '回饋'],
-      note: '推薦、演講與文章即將補上。',
-      withheld: '內容即將補上',
-      items: [{ label: '推薦' }, { label: '推薦' }],
+      heading: ['Working ', 'With Me'],
+      items: [
+        { name: 'Eric Fang', title: 'General Manager @ Cymetrics', photo: 'people/eric.jpg', quote: '感謝 Jess 協助我們完成了一個客戶與團隊都覺得好看、好用的產品。' },
+        { name: 'Rex Zhang', title: 'Product Owner @ OneSavie', photo: 'people/rex.jpg', quote: 'Jess 是一位非常出色的產品設計師，也很有潛力承擔更大的角色。她執行迅速，和團隊成員交流想法時展現出批判性思考。' },
+        { name: 'Steve Chou', title: 'Designer @ Vulcan', photo: 'people/steve.jpg', quote: 'Jess 具備穩定的設計美感，也很願意在團隊需要時主動協助、承擔額外責任。' },
+      ],
     },
     close: {
       heading: ['聊', '聊吧。'],

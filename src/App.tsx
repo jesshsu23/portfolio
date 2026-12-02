@@ -6,6 +6,7 @@ import { LiquidBlob } from './LiquidBlob'
 import { ScrollBadge } from './ScrollBadge'
 import { About } from './About'
 import './App.css'
+import { AiIcon } from './AiIcons'
 
 const LANG_KEY = 'jh-lang'
 
@@ -14,7 +15,7 @@ const loadCaseRoute = () => import('./CaseRoute')
 const CaseRoute = lazy(loadCaseRoute)
 
 // Sections waiting on final copy. Flip to true once the text is ready.
-const SHOW = { about: false, different: false, record: false, close: false }
+const SHOW = { about: false, different: false, record: true, close: false }
 
 function readLang(): Lang {
   const param = new URLSearchParams(location.search).get('lang')
@@ -333,6 +334,21 @@ function App() {
           </ul>
         </section>
 
+        <section className="ai" aria-labelledby="ai-h">
+          <h2 id="ai-h" className="section-h" lang="en" data-reveal>
+            <Accent h={t.ai.heading} />
+          </h2>
+          <ol className="strengths ai-steps card" data-reveal>
+            {t.ai.items.map((s, i) => (
+              <li key={s.title}>
+                <AiIcon index={i} />
+                <h3 lang="en">{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {SHOW.different && (
           <section className="different card" aria-labelledby="diff-h">
             <h2 id="diff-h" className="section-h">
@@ -351,29 +367,33 @@ function App() {
 
         {SHOW.record && (
           <section className="record" aria-labelledby="record-h">
-            <h2 id="record-h" className="section-h">
+            <h2 id="record-h" className="section-h" lang="en" data-reveal>
               <Accent h={t.record.heading} />
             </h2>
-            <p className="section-sub">{t.record.note}</p>
             <ul className="quotes">
-              {t.record.items.map((r, i) => (
-                <li className="quote card" key={i} role="img" aria-label={`${r.label}: ${t.record.withheld}`}>
-                  <svg className="quote-mark" viewBox="0 0 48 32" aria-hidden="true">
-                    <path d="M0 32V19.5C0 8.6 5.2 2.1 15.5 0l2 4.3C11.6 6 8.6 9.6 8.4 15H17v17H0zm27 0V19.5C27 8.6 32.2 2.1 42.5 0l2 4.3C38.6 6 35.6 9.6 35.4 15H44v17H27z" />
-                  </svg>
-                  <span className="lines">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </span>
-                  <span className="byline">
-                    <span className="avatar" />
-                    <span className="lines lines-short">
-                      <span />
-                      <span />
-                    </span>
-                  </span>
+              {t.record.items.map((r) => (
+                <li className="quote card" key={r.name} data-reveal>
+                  <figure>
+                    <svg className="quote-mark" viewBox="0 0 48 32" aria-hidden="true">
+                      <path d="M0 32V19.5C0 8.6 5.2 2.1 15.5 0l2 4.3C11.6 6 8.6 9.6 8.4 15H17v17H0zm27 0V19.5C27 8.6 32.2 2.1 42.5 0l2 4.3C38.6 6 35.6 9.6 35.4 15H44v17H27z" />
+                    </svg>
+                    <blockquote>
+                      <p>{r.quote}</p>
+                    </blockquote>
+                    <figcaption className="byline" lang="en">
+                      {r.photo ? (
+                        <img className="avatar" src={r.photo} alt="" width="44" height="44" loading="lazy" />
+                      ) : (
+                        <span className="avatar" aria-hidden="true">
+                          {r.name.split(' ').map((w) => w[0]).join('')}
+                        </span>
+                      )}
+                      <span className="byline-text">
+                        <span className="byline-name">{r.name}</span>
+                        <span className="byline-title">{r.title}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
                 </li>
               ))}
             </ul>
@@ -394,6 +414,27 @@ function App() {
 
       <footer className="foot" lang="en">
         <span>© 2026 Jess Hsu</span>
+        <span className="foot-links">
+          <a className="foot-link" href="mailto:meg22152@gmail.com">
+            <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" />
+              <path d="M2.25 4.25 8 8.75l5.75-4.5" />
+            </svg>
+            meg22152@gmail.com
+          </a>
+          <a
+            className="foot-link"
+            href="https://www.linkedin.com/in/%E5%8D%89%E8%90%B1-%E5%BE%90-5b7099113/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2" />
+              <path d="M5 7.25v4M5 4.9v.1M7.75 11.25v-4M7.75 9.2c0-1.2.8-1.95 1.75-1.95s1.5.7 1.5 1.75v2.25" />
+            </svg>
+            LinkedIn
+          </a>
+        </span>
       </footer>
     </>
   )
