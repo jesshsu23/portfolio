@@ -191,6 +191,7 @@ function useRoute() {
 }
 
 function App() {
+  const [quotePos, setQuotePos] = useState<'start' | 'mid' | 'end'>('start')
   const [lang, setLang] = useState<Lang>(readLang)
   const t = content[lang]
   const route = useRoute()
@@ -367,10 +368,43 @@ function App() {
 
         {SHOW.record && (
           <section className="record" aria-labelledby="record-h">
-            <h2 id="record-h" className="section-h" lang="en" data-reveal>
-              <Accent h={t.record.heading} />
-            </h2>
-            <ul className="quotes">
+            <div className="record-head" data-reveal>
+              <h2 id="record-h" className="section-h" lang="en">
+                <Accent h={t.record.heading} />
+              </h2>
+              <div className="quote-nav">
+                {([-1, 1] as const).map((dir) => (
+                  <button
+                    key={dir}
+                    type="button"
+                    className="quote-nav-btn"
+                    aria-label={dir < 0 ? 'Previous' : 'Next'}
+                    disabled={dir < 0 ? quotePos === 'start' : quotePos === 'end'}
+                    onClick={(e) => {
+                      const list = e.currentTarget.closest('.record')?.querySelector<HTMLElement>('.quotes')
+                      const card = list?.querySelector<HTMLElement>('.quote')
+                      if (!list || !card) return
+                      const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                      list.scrollBy({ left: dir * (card.offsetWidth + 24), behavior: instant ? 'auto' : 'smooth' })
+                    }}
+                  >
+                    <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d={dir < 0 ? 'M10 3 5 8l5 5' : 'm6 3 5 5-5 5'} />
+                    </svg>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <ul
+              className="quotes"
+              tabIndex={0}
+              data-pos={quotePos}
+              onScroll={(e) => {
+                const el = e.currentTarget
+                const end = el.scrollLeft >= el.scrollWidth - el.clientWidth - 4
+                setQuotePos(el.scrollLeft < 4 ? 'start' : end ? 'end' : 'mid')
+              }}
+            >
               {t.record.items.map((r) => (
                 <li className="quote card" key={r.name} data-reveal>
                   <figure>

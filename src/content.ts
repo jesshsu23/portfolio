@@ -140,8 +140,8 @@ export const content: Record<Lang, Content> = {
       items: [
         { name: 'Eric Fang', title: 'General Manager @ Cymetrics', photo: 'people/eric.jpg', quote: 'Thank you, Jess, for helping us deliver a product that both our customers and our team find good-looking and easy to use.' },
         { name: 'Rex Zhang', title: 'Product Owner @ OneSavie', photo: 'people/rex.jpg', quote: 'Jess is an incredible product designer with great growth potential into taking up a bigger role. She is swift in execution and demonstrates critical thinking in exchanging thoughts with teammates.' },
-        { name: 'Steve Chou', title: 'Designer @ Vulcan', photo: 'people/steve.jpg', quote: 'Jess has a consistent eye for design, and she readily steps in and takes on extra responsibility when the team needs it.' },
         { name: 'Daky Wang', title: 'Product Development Lead @ OneSavie', photo: 'people/daky.jpg', quote: 'Jess checks technical constraints with us before she starts designing. Her specs are clear and cover every state, so engineers rarely need to come back with questions. She moves fast without letting quality slip, and she is one of the easiest designers I have worked with.' },
+        { name: 'Steve Chou', title: 'Designer @ Vulcan', photo: 'people/steve.jpg', quote: 'Jess has a consistent eye for design, and she readily steps in and takes on extra responsibility when the team needs it.' },
       ],
     },
     close: {
@@ -215,8 +215,8 @@ export const content: Record<Lang, Content> = {
       items: [
         { name: 'Eric Fang', title: 'General Manager @ Cymetrics', photo: 'people/eric.jpg', quote: '感謝 Jess 協助我們完成了一個客戶與團隊都覺得好看、好用的產品。' },
         { name: 'Rex Zhang', title: 'Product Owner @ OneSavie', photo: 'people/rex.jpg', quote: 'Jess 是一位非常出色的產品設計師，也很有潛力承擔更大的角色。她執行迅速，和團隊成員交流想法時展現出批判性思考。' },
-        { name: 'Steve Chou', title: 'Designer @ Vulcan', photo: 'people/steve.jpg', quote: 'Jess 具備穩定的設計美感，也很願意在團隊需要時主動協助、承擔額外責任。' },
         { name: 'Daky Wang', title: 'Product Development Lead @ OneSavie', photo: 'people/daky.jpg', quote: 'Jess 會在動手設計前先來了解技術限制，交付的規格清楚、狀態完整，工程團隊幾乎不需要來回確認。她執行速度快，品質卻始終穩定，是我合作過最順暢的設計師之一。' },
+        { name: 'Steve Chou', title: 'Designer @ Vulcan', photo: 'people/steve.jpg', quote: 'Jess 具備穩定的設計美感，也很願意在團隊需要時主動協助、承擔額外責任。' },
       ],
     },
     close: {
