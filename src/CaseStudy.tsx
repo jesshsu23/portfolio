@@ -932,7 +932,7 @@ export function CaseStudy({ c, lang, backLabel }: { c: CaseData; lang: Lang; bac
   return (
     <UiText.Provider value={ui}>
     <article className="cs" lang={lang === 'zh' ? 'zh-Hant' : 'en'}>
-      <a className="cs-back" href="#work" lang="en">
+      <a className="cs-back" href="/#work" lang="en">
         <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M13 8H3M7 4L3 8l4 4" />
         </svg>
@@ -1024,7 +1024,7 @@ export function CaseStudy({ c, lang, backLabel }: { c: CaseData; lang: Lang; bac
         <SectionView key={s.id} s={s} goals={c.goals} />
       ))}
 
-      <a className="cs-back cs-back-end" href="#work" lang="en">
+      <a className="cs-back cs-back-end" href="/#work" lang="en">
         <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M13 8H3M7 4L3 8l4 4" />
         </svg>

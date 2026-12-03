@@ -245,7 +245,7 @@ export function About({ lang, backLabel }: { lang: Lang; backLabel: string }) {
         </div>
       </div>
 
-      <a className="cs-back cs-back-end" href="#work" lang="en">
+      <a className="cs-back cs-back-end" href="/#work" lang="en">
         <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M13 8H3M7 4L3 8l4 4" />
         </svg>

@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Relative asset paths so the site works at both
-  // https://<user>.github.io/ and https://<user>.github.io/<repo>/
-  base: './',
+  // Absolute asset paths: pages live at nested URLs (/work/<id>), and the
+  // site is served from the domain root.
+  base: '/',
 })

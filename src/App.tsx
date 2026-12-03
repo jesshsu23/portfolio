@@ -7,6 +7,7 @@ import { ScrollBadge } from './ScrollBadge'
 import { About } from './About'
 import './App.css'
 import { AiIcon } from './AiIcons'
+import { metaFor } from './seo'
 
 const LANG_KEY = 'jh-lang'
 
@@ -156,36 +157,63 @@ function useScrolled(threshold = 120) {
   return scrolled
 }
 
-// Case studies live at #/work/<id>, the About page at #/about; every other
-// hash is an anchor on home.
+// Case studies live at /work/<id>, the About page at /about, home at /.
 const CASES = caseIds
 const ABOUT = 'about'
 
+function readRoute() {
+  const path = location.pathname.replace(/\/+$/, '')
+  if (path === '/about') return ABOUT
+  const m = path.match(/^\/work\/([\w-]+)$/)
+  return m && CASES.includes(m[1]) ? m[1] : null
+}
+
+// Links from before the move to real paths looked like /#/work/<id>.
+function upgradeLegacyHash() {
+  const old = location.hash.match(/^#(\/about|\/work\/[\w-]+)\/?$/)
+  if (old) history.replaceState(null, '', old[1] + location.search)
+}
+if (typeof window !== 'undefined') upgradeLegacyHash()
+
+function scrollToHash() {
+  // Wait for the page to render, then honour the anchor.
+  requestAnimationFrame(() => {
+    const id = location.hash.slice(1)
+    const el = id && document.getElementById(id)
+    if (el) el.scrollIntoView()
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  })
+}
+
 function useRoute() {
-  const read = () => {
-    if (/^#\/about\/?$/.test(location.hash)) return ABOUT
-    const m = location.hash.match(/^#\/work\/([\w-]+)/)
-    return m && CASES.includes(m[1]) ? m[1] : null
-  }
-  const [route, setRoute] = useState(read)
+  const [route, setRoute] = useState(readRoute)
   useEffect(() => {
-    const onHash = () => {
-      const next = read()
-      setRoute(next)
-      if (next) {
-        window.scrollTo({ top: 0, behavior: 'instant' })
-      } else {
-        // Wait for home to render, then honour the anchor.
-        requestAnimationFrame(() => {
-          const id = location.hash.slice(1)
-          const el = id && document.getElementById(id)
-          if (el) el.scrollIntoView()
-          else window.scrollTo({ top: 0, behavior: 'instant' })
-        })
-      }
+    const sync = () => {
+      upgradeLegacyHash()
+      setRoute(readRoute())
+      scrollToHash()
     }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    // Internal links navigate without a page load.
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!a || a.target || a.hasAttribute('download')) return
+      const url = new URL(a.href)
+      if (url.origin !== location.origin) return
+      const path = url.pathname.replace(/\/+$/, '')
+      if (path !== '' && path !== '/about' && !/^\/work\/[\w-]+$/.test(path)) return
+      // Same page: leave anchors (#work, #main) to the browser.
+      if (url.pathname === location.pathname && url.hash) return
+      e.preventDefault()
+      history.pushState(null, '', url.pathname + location.search + url.hash)
+      sync()
+    }
+    window.addEventListener('popstate', sync)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('popstate', sync)
+      document.removeEventListener('click', onClick)
+    }
   }, [])
   return route
 }
@@ -205,6 +233,10 @@ function App() {
   }, [])
 
   useEffect(() => {
+    document.title = metaFor(route).title
+  }, [route])
+
+  useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'
     try {
       localStorage.setItem(LANG_KEY, lang)
@@ -220,12 +252,12 @@ function App() {
       </a>
       <header className={scrolled ? 'masthead is-scrolled' : 'masthead'}>
         <div className="masthead-inner">
-          <a className="wordmark" href="#top" lang="en">
+          <a className="wordmark" href="/" lang="en">
             Jess Hsu
           </a>
           <nav className="nav" aria-label="Primary" lang="en">
-            <a href="#work">{t.nav.work}</a>
-            <a href="#/about" aria-current={route === ABOUT ? 'page' : undefined}>
+            <a href="/#work">{t.nav.work}</a>
+            <a href="/about" aria-current={route === ABOUT ? 'page' : undefined}>
               {t.nav.about}
             </a>
             <a href={`${import.meta.env.BASE_URL}resume-${lang}.pdf`} target="_blank" rel="noreferrer">
@@ -416,7 +448,7 @@ function App() {
                     </blockquote>
                     <figcaption className="byline" lang="en">
                       {r.photo ? (
-                        <img className="avatar" src={r.photo} alt="" width="44" height="44" loading="lazy" />
+                        <img className="avatar" src={import.meta.env.BASE_URL + r.photo} alt="" width="44" height="44" loading="lazy" />
                       ) : (
                         <span className="avatar" aria-hidden="true">
                           {r.name.split(' ').map((w) => w[0]).join('')}

@@ -1,0 +1,40 @@
+# Jess Hsu
+
+> Jess Hsu is a senior product designer based in Taipei, Taiwan, with 8+ years of experience across enterprise AI security, cybersecurity SaaS and Web3 products. She specialises in turning complex, rule-heavy workflows into clear interfaces, building design systems, and taking products from 0 to 1.
+
+This site is her portfolio. It is available in English and Traditional Chinese (add `?lang=zh` to any URL for Chinese).
+
+## Profile
+
+- Role: Senior Product Designer
+- Location: Taipei, Taiwan
+- Experience: 8+ years in product design (B2B SaaS, AI security, Web3, design systems)
+- Strengths: design systems, complex multi-step workflows, role-based navigation, information architecture, user and customer interviews, usability testing, 0-to-1 product discovery, brand identity
+- Works closely with PMs and engineers; has basic front-end and business knowledge and aligns on requirements and technical constraints before designing
+- Uses AI in her design process: Gemini and GPT for market and competitor research, Claude for synthesising interviews and long documents, Claude Code for interactive high-fidelity prototypes
+- Education: M.A. in Design, National Taiwan Normal University; B.A. in Visual Communication Design, National Kaohsiung Normal University
+- Contact: meg22152@gmail.com
+- LinkedIn: https://www.linkedin.com/in/%E5%8D%89%E8%90%B1-%E5%BE%90-5b7099113/
+
+## Experience
+
+- Senior Product Designer, AIFT (Jul 2021 – Jun 2026), across three product teams:
+  - Vulcan (Jan 2024 – Jun 2026): led end-to-end design for an enterprise GenAI security platform (red-teaming, risk analysis, compliance reporting) that supported 21 enterprise projects across 4 markets; built and governed a cross-product design system that reduced design-to-development time by 20–30%; supported a 30,000-case financial PoC and the product's AWS Marketplace launch.
+  - OneSavie Lab (Aug 2022 – Dec 2023): led 0-to-1 design for Web3 DeFi and blockchain risk monitoring products, serving 3,300+ users with US$876K in TVL.
+  - Cymetrics (Jul 2021 – Jul 2022): designed an enterprise cybersecurity SaaS platform; ran in-depth interviews with enterprise clients and Design Sprints.
+- UI/UX Designer, CTWANT (May 2019 – Jun 2021)
+- UI/UX Designer, TripMoment (Mar 2018 – May 2019)
+- Visual Designer, iCHEF (Jul 2016 – Jul 2017)
+
+## Case studies
+
+- [Vulcan](https://jesshsu.com/work/vulcan): a cross-product design system, multi-step setup flows and role-based navigation for an enterprise GenAI security platform.
+- [LazyOtter](https://jesshsu.com/work/lazyotter): first target audience, MVP scope, end-to-end experience and brand identity for a DeFi yield aggregator.
+- [Cymetrics](https://jesshsu.com/work/cymetrics): restructuring a security testing SaaS dashboard after on-site customer interviews, improved through usability testing.
+
+## More
+
+- [Home](https://jesshsu.com/): selected work, how she designs with AI, and what colleagues say about working with her
+- [About](https://jesshsu.com/about)
+- [Résumé (English, PDF)](https://jesshsu.com/resume-en.pdf)
+- [Résumé (Chinese, PDF)](https://jesshsu.com/resume-zh.pdf)

@@ -96,9 +96,9 @@ export const content: Record<Lang, Content> = {
       back: 'Back to work',
       status: 'Case study in preparation',
       items: [
-        { id: 'vulcan', href: '#/work/vulcan', name: 'Vulcan', period: '2025-Present', summary: 'Built a cross-product design system for an enterprise GenAI security platform, and designed multi-step setup flows and role-based navigation.', tags: workTags.vulcan },
-        { id: 'lazyotter', href: '#/work/lazyotter', name: 'LazyOtter', period: '2022-2024', summary: 'Defined the first target audience and MVP scope for a DeFi yield aggregator, and designed the platform’s end-to-end experience.', tags: workTags.lazyotter },
-        { id: 'cymetrics', href: '#/work/cymetrics', name: 'Cymetrics', period: '2021-2022', summary: 'Restructured a security testing SaaS dashboard after on-site customer interviews, and improved its workflows through testing.', tags: workTags.cymetrics },
+        { id: 'vulcan', href: '/work/vulcan', name: 'Vulcan', period: '2025-Present', summary: 'Built a cross-product design system for an enterprise GenAI security platform, and designed multi-step setup flows and role-based navigation.', tags: workTags.vulcan },
+        { id: 'lazyotter', href: '/work/lazyotter', name: 'LazyOtter', period: '2022-2024', summary: 'Defined the first target audience and MVP scope for a DeFi yield aggregator, and designed the platform’s end-to-end experience.', tags: workTags.lazyotter },
+        { id: 'cymetrics', href: '/work/cymetrics', name: 'Cymetrics', period: '2021-2022', summary: 'Restructured a security testing SaaS dashboard after on-site customer interviews, and improved its workflows through testing.', tags: workTags.cymetrics },
       ],
     },
     ai: {
@@ -171,9 +171,9 @@ export const content: Record<Lang, Content> = {
       back: 'Back to work',
       status: '案例整理中',
       items: [
-        { id: 'vulcan', href: '#/work/vulcan', name: 'Vulcan', period: '2025-Present', summary: '為企業級 GenAI 安全平台建立跨產品設計系統，並設計多步驟設定流程與依角色調整的導覽。', tags: workTags.vulcan },
-        { id: 'lazyotter', href: '#/work/lazyotter', name: 'LazyOtter', period: '2022-2024', summary: '為 DeFi 收益聚合器定出首批目標客群與 MVP 範圍，並設計平台的完整體驗流程。', tags: workTags.lazyotter },
-        { id: 'cymetrics', href: '#/work/cymetrics', name: 'Cymetrics', period: '2021-2022', summary: '實地訪談企業客戶後，重整資安檢測 SaaS 的 Dashboard 資訊層級，並透過測試改善操作流程。', tags: workTags.cymetrics },
+        { id: 'vulcan', href: '/work/vulcan', name: 'Vulcan', period: '2025-Present', summary: '為企業級 GenAI 安全平台建立跨產品設計系統，並設計多步驟設定流程與依角色調整的導覽。', tags: workTags.vulcan },
+        { id: 'lazyotter', href: '/work/lazyotter', name: 'LazyOtter', period: '2022-2024', summary: '為 DeFi 收益聚合器定出首批目標客群與 MVP 範圍，並設計平台的完整體驗流程。', tags: workTags.lazyotter },
+        { id: 'cymetrics', href: '/work/cymetrics', name: 'Cymetrics', period: '2021-2022', summary: '實地訪談企業客戶後，重整資安檢測 SaaS 的 Dashboard 資訊層級，並透過測試改善操作流程。', tags: workTags.cymetrics },
       ],
     },
     ai: {
